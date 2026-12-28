@@ -1,0 +1,80 @@
+name: Discord Update Ping
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to announce (leave empty for latest)"
+        required: false
+        default: ""
+
+jobs:
+  notify-discord:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Discord Release Embed & Role Ping
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_UPDATE_WEBHOOK }}
+          UPDATE_ROLE_ID: "1587156598210433166"
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, urllib.request
+
+          webhook = os.environ["DISCORD_WEBHOOK"]
+          role_id = os.environ["UPDATE_ROLE_ID"]
+          repo = os.environ["REPO"]
+          tag = os.environ.get("INPUT_TAG", "").strip()
+          gh_token = os.environ.get("GH_TOKEN", "")
+
+          url = f"https://api.github.com/repos/{repo}/releases/tags/{tag}" if tag else f"https://api.github.com/repos/{repo}/releases/latest"
+          req = urllib.request.Request(url, headers={
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "HydroidPS4-ReleasePing",
+              "Authorization": f"Bearer {gh_token}",
+          })
+          with urllib.request.urlopen(req, timeout=30) as r:
+              rel = json.loads(r.read().decode("utf-8"))
+
+          rel_tag = rel.get("tag_name", "New Release")
+          rel_name = rel.get("name") or rel_tag
+          rel_url = rel.get("html_url", f"https://github.com/{repo}/releases")
+          body = (rel.get("body") or "").strip()
+          if len(body) > 1400:
+              body = body[:1397] + "..."
+
+          assets = rel.get("assets", [])
+          pkg_lines = []
+          for a in assets:
+              sz_mb = a.get("size", 0) / (1024 * 1024)
+              pkg_lines.append(f"• **[{a['name']}]({a['browser_download_url']})** (`{sz_mb:.1f} MB`)")
+          dl_text = "\n".join(pkg_lines) if pkg_lines else f"[Open Release Page]({rel_url})"
+
+          payload = {
+              "content": f"<@&{role_id}> 🚀 **نزل تحديث جديد لـ Hydroid PS4 ({rel_tag})! | New Hydroid PS4 Update Released!**",
+              "allowed_mentions": {"roles": [role_id]},
+              "embeds": [{
+                  "title": f"📦 {rel_name}",
+                  "url": rel_url,
+                  "color": 0x22C55E,
+                  "description": body or "New Hydroid PS4 update is live!",
+                  "fields": [
+                      {"name": "⬇️ Direct Download | التحميل المباشر", "value": dl_text, "inline": False},
+                  ],
+                  "footer": {"text": "Hydroid PS4 • Auto Release Alert 🇸🇦"},
+              }],
+          }
+
+          post = urllib.request.Request(
+              webhook,
+              data=json.dumps(payload).encode("utf-8"),
+              method="POST",
+              headers={"Content-Type": "application/json", "User-Agent": "HydroidPS4-ReleasePing"},
+          )
+          with urllib.request.urlopen(post, timeout=30) as resp:
+              print("Discord notified OK, status:", resp.status)
+          PYEOF
