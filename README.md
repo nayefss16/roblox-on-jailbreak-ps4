@@ -6,7 +6,7 @@
   <img src="sce_sys/icon0.png" alt="Hydroid PS4 Icon" width="110" />
 </p>
 
-<h1 align="center">Hydroid PS4 — Roblox on Jailbroken PS4 (v03.13)</h1>
+<h1 align="center">Hydroid PS4 — Roblox on Jailbroken PS4 (v03.14)</h1>
 
 <p align="center">
   <strong><a href="README_AR.md">🇸🇦 النسخة العربية (README_AR.md)</a></strong> &nbsp;|&nbsp; <strong>🇺🇸 English</strong>
@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/nayefss16/roblox-on-jailbreak-ps4/releases/latest">
-    <img src="https://img.shields.io/badge/Release-v03.13%20Native%20Vulkan-006C35?style=for-the-badge&logo=playstation&logoColor=white" alt="Release v03.13" />
+    <img src="https://img.shields.io/badge/Release-v03.14%20Native%20Vulkan-006C35?style=for-the-badge&logo=playstation&logoColor=white" alt="Release v03.14" />
   </a>
   <a href="https://discord.gg/y4hvKHYe2">
     <img src="https://img.shields.io/badge/Discord-Join%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Discord" />
@@ -40,7 +40,7 @@
 
 ---
 
-## Highlights in `v03.13` (Pure Native Vulkan)
+## Highlights in `v03.14` (Pure Native Vulkan)
 
 - **100% Pure Native Vulkan:** Direct Vulkan rendering on PS4 GPU with OpenGL/Zink and Frame Generation completely removed (~9 MB smaller PKG, lower RAM usage).
 - **Modern Bilingual PS4 Launcher (Arabic & English):** Crisp 1280×720 launcher with Quality presets (`Ultra Low` / `Low` / `Medium` / `High`), Render Distance, FPS Cap (`60` / `30`), Control Modes (`Auto`, `Mouse & KB`, `Controller`, `Touch + Pad`), Language (`AR` / `EN`), GitHub Update Checker, and One-Click Log Uploader.
@@ -54,7 +54,7 @@
 
 ## Quick Installation
 
-1. Download the latest **`v03.13`** `.pkg` from **[GitHub Releases](https://github.com/nayefss16/roblox-on-jailbreak-ps4/releases/latest)**.
+1. Download the latest **`v03.14`** `.pkg` from **[GitHub Releases](https://github.com/nayefss16/roblox-on-jailbreak-ps4/releases/latest)**.
 2. Install it via **GoldHEN Package Installer** on your PS4 (`Title ID: CUSA99901`).
 3. Ensure your PS4 is connected to the internet and launch **Hydroid PS4 v3**:
    - Adjust graphics / language / control mode in the launcher or press **`X`** on **Play Roblox**.
