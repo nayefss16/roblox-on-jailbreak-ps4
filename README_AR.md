@@ -6,7 +6,7 @@
   <img src="sce_sys/icon0.png" alt="أيقونة Hydroid PS4" width="110" />
 </p>
 
-<h1 align="center">Hydroid PS4 — تشغيل روبلوكس على بلايستيشن 4 مهكّر (v03.14)</h1>
+<h1 align="center">Hydroid PS4 — تشغيل روبلوكس على بلايستيشن 4 مهكّر (v03.13)</h1>
 
 <p align="center">
   <strong><a href="README.md">🇺🇸 English README</a></strong> &nbsp;|&nbsp; <strong>🇸🇦 العربية</strong>
@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/nayefss16/roblox-on-jailbreak-ps4/releases/latest">
-    <img src="https://img.shields.io/badge/الإصدار-v03.14%20فولكن%20نيتف-006C35?style=for-the-badge&logo=playstation&logoColor=white" alt="الإصدار v03.14" />
+    <img src="https://img.shields.io/badge/الإصدار-v03.13%20فولكن%20نيتف-006C35?style=for-the-badge&logo=playstation&logoColor=white" alt="الإصدار v03.13" />
   </a>
   <a href="https://discord.gg/y4hvKHYe2">
     <img src="https://img.shields.io/badge/Discord-انضم%20للسيرفر-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="انضم لسيرفر الدسكورد" />
@@ -40,7 +40,7 @@
 
 ---
 
-## أبرز مميزات تحديث `v03.14` (فولكن نيتف خالص)
+## أبرز مميزات تحديث `v03.13` (فولكن نيتف خالص)
 
 - **Native Vulkan خالص 100%:** تشغيل روبلوكس مباشرة على Vulkan بعد حذف OpenGL/Zink وFrame Generation بالكامل لتقليل حجم البكج بـ ~9 MB وتوفير الرام (`49.6 MB`).
 - **لانشر PS4 حديث بالعربي والإنجليزي:** يوفر التحكم في الجودة (`Ultra Low` / `Low` / `Medium` / `High`)، مسافة الرؤية، حد الفريمات (`60` / `30`)، وضع التحكم، اللغة، فحص التحديثات، وإرسال اللوق بضغطة زر.
@@ -54,7 +54,7 @@
 
 ## طريقة التثبيت والتشغيل
 
-1. حمّل أحدث ملف `.pkg` (`v03.14`) من صفحة **[Releases](https://github.com/nayefss16/roblox-on-jailbreak-ps4/releases/latest)**.
+1. حمّل أحدث ملف `.pkg` (`v03.13`) من صفحة **[Releases](https://github.com/nayefss16/roblox-on-jailbreak-ps4/releases/latest)**.
 2. ثبّت البكج على جهازك عبر **GoldHEN Package Installer** (`Title ID: CUSA99901`).
 3. تأكد أن البلايستيشن متصل بالإنترنت، ثم شغّل **Hydroid PS4 v3**:
    - عدّل الإعدادات واللغة من اللانشر ثم اضغط **`X`** على **تشغيل روبلوكس (Play Roblox)**.
